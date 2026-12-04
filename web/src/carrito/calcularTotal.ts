@@ -8,8 +8,14 @@ export function calcularTotal(items: readonly ItemCarrito[]): number {
   let total = 0;
 
   for (const { precio, cantidad, descuento = 0 } of items) {
-    if (cantidad < 0) {
+    if (!Number.isFinite(precio) || precio < 0) {
+      throw new Error("Precio inválido");
+    }
+    if (!Number.isFinite(cantidad) || cantidad < 0) {
       throw new Error("Cantidad inválida");
+    }
+    if (!Number.isFinite(descuento) || descuento < 0 || descuento > 1) {
+      throw new Error("Descuento inválido");
     }
     total += precio * cantidad * (1 - descuento);
   }
